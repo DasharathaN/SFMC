@@ -46,12 +46,20 @@ The repository contains the HTML template, personalization tokens and conditiona
 | Area | Status |
 |---|---|
 | HTML and AMPscript | Present in source |
-| Responsive layout | Not verified; fixed-width tables require review |
-| CTA | Placeholder destination |
+| Responsive layout | Fluid layout and mobile CSS implemented; client tests pending |
+| CTA | Demo example.com destination; approved URL pending |
 | Profile Center and Unsubscribe | Tokens present; functionality unverified |
 | Sender information | Tokens present; regulatory compliance unverified |
-| Data Extension and test sends | Evidence pending |
-| Journey Builder and Automation Studio | Outside verified scope |
+| Data Extension and test sends | Sample CSV and setup guide added; platform evidence pending |
+| Journey Builder and Automation Studio | Proposed setup documented; not deployed |
+
+## Supporting Resources
+- [Synthetic subscriber CSV](Welcome%20Emailers/test-data/sample-customers.csv)
+- [Implementation guide](Welcome%20Emailers/implementation-guide.md)
+- [Test plan and expected results](Welcome%20Emailers/test-results.md)
+- [Screenshot evidence checklist](Welcome%20Emailers/screenshots/README.md)
+
+The revised template uses fictional Demo Rewards branding, explicit attribute retrieval, a missing-name fallback, fluid layout and clickable preference tokens. Runtime validation remains pending.
 
 ## Validation Roadmap
 - [ ] Verify Data Extension fields using synthetic subscriber records.
