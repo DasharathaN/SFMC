@@ -1,0 +1,6 @@
+CartID,SubscriberKey,FirstName,CartTotal,HoursSinceAbandonment,MarketingConsent,PurchaseCompleted,LastSentStage
+C001,S001,Asha,1499,1,1,0,0
+C002,S002,Ravi,799,24,1,0,1
+C003,S003,Meera,1499,72,1,0,2
+C004,S004,Kiran,1499,72,1,1,2
+C005,S005,,799,72,0,0,2
