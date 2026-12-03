@@ -76,3 +76,9 @@ The source demonstrates a reusable, rule-based personalization approach supporti
 **Dhasharatha Nakirekanti**
 
 Email Development | Salesforce Marketing Cloud | AMPscript | Email Personalization
+
+## Interactive Local Demonstration
+
+[Open simulator source](Welcome%20Emailers/demo/index.html) · [Run instructions and proposed workflow](Welcome%20Emailers/demo/README.md) · [Local test evidence](Welcome%20Emailers/demo/local-test-results.md) · [Proposed Automation Studio SQL](Welcome%20Emailers/demo/automation.sql)
+
+The standalone browser demo supports sample customer selection, editable personalization and desktop/mobile preview widths. Eight JavaScript logic tests passed locally. This is not a live SFMC deployment; browser interaction, AMPscript execution, SQL and email-client compatibility remain unverified. GitHub Pages hosting is not configured or verified. Download the demo folder and open index.html locally.
