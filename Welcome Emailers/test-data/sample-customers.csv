@@ -1,0 +1,6 @@
+SubscriberKey,EmailAddress,FirstName,CustomerID,Country,Status,LoyaltyTier
+DEMO001,gold@example.com,Asha,C001,India,Active,Gold
+DEMO002,silver@example.com,Ravi,C002,India,Active,Silver
+DEMO003,bronze@example.com,Meera,C003,India,Active,Bronze
+DEMO004,missing@example.com,,C004,India,Active,
+DEMO005,unknown@example.com,Kiran,C005,India,Active,Unknown
