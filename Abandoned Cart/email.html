@@ -1,0 +1,21 @@
+%%[
+VAR @name,@stage,@total,@discount,@headline
+SET @name = AttributeValue("FirstName")
+SET @stage = AttributeValue("ReminderStage")
+SET @total = AttributeValue("CartTotal")
+SET @discount = 0
+IF Empty(@name) THEN
+ SET @name = "Customer"
+ENDIF
+IF @stage == "3" THEN
+ SET @headline = "A final cart reminder"
+ IF NOT Empty(@total) AND @total >= 1000 THEN
+  SET @discount = 10
+ ENDIF
+ELSEIF @stage == "2" THEN
+ SET @headline = "Still thinking it over?"
+ELSE
+ SET @headline = "You left something behind"
+ENDIF
+]%%
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cart reminder</title></head><body style="margin:0;background:#eef2f6;font-family:Arial,sans-serif"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center"><!--[if mso]><table role="presentation" width="600"><tr><td><![endif]--><table role="presentation" width="100%" style="max-width:600px;background:white" cellpadding="0" cellspacing="0"><tr><td style="padding:24px;background:#172b4d;color:white"><h1>Demo Shop</h1></td></tr><tr><td style="padding:24px"><h2>%%=v(@headline)=%%</h2><p>Hi %%=v(@name)=%%, your cart is waiting.</p><p>Cart total: INR %%=v(@total)=%%</p>%%[ IF @discount > 0 THEN ]%%<p>Eligible demo offer: 10% off</p>%%[ ENDIF ]%%<p><a href="https://example.com/" style="background:#172b4d;color:white;padding:12px;display:inline-block">Return to cart (demo URL)</a></p></td></tr><tr><td style="padding:24px;font-size:12px"><a href="%%profile_center_url%%">Preferences</a> | <a href="%%unsub_center_url%%">Unsubscribe</a><br>%%Member_Busname%%<br>%%Member_Addr%% %%Member_City%% %%Member_State%% %%Member_PostalCode%% %%Member_Country%%</td></tr></table><!--[if mso]></td></tr></table><![endif]--></td></tr></table></body></html>
