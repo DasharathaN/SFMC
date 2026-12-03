@@ -1,90 +1,70 @@
-# SFMC Welcome Email Campaign
+# Salesforce Marketing Cloud – Personalized Welcome Email Campaign
 
-A personalized welcome email template built in Salesforce Marketing Cloud (SFMC) using HTML and AMPscript.
+## Project Overview
+A portfolio project demonstrating personalized customer onboarding emails using AMPscript, subscriber attributes and dynamic promotional offers.
 
-## Overview
+## Business Objective
+Design a reusable welcome email that personalizes customer communications, displays membership information and delivers targeted offers without maintaining separate templates for each loyalty segment.
 
-This project demonstrates how to create a dynamic welcome email for new customers using Salesforce Marketing Cloud personalization capabilities.
+## Technical Implementation
+- AMPscript IF, ELSEIF and ELSE conditional logic.
+- Subscriber attribute personalization and dynamic promotional content.
+- Table-based HTML email architecture with inline CSS.
+- Member benefits and call-to-action sections.
+- Profile Center, Unsubscribe and business sender personalization tokens.
 
-The email displays customer information and dynamically generates promotional offers based on the customer's loyalty tier.
+## Dynamic Offer Personalization
 
-## Features
-
-- Personalized customer greeting using First Name
-- Dynamic offer generation using AMPscript
-- Loyalty-tier based marketing offers
-- Responsive HTML email layout
-- Profile Center link
-- Unsubscribe link
-- CAN-SPAM compliant sender information
-- Customer-specific content rendering
-
-## AMPscript Logic
-
-The email assigns a promotional offer based on the customer's loyalty tier:
-
-| Loyalty Tier | Offer |
-|-------------|---------|
+| Loyalty Tier | Promotional Offer |
+|---|---|
 | Gold | 25% OFF on next purchase |
 | Silver | 15% OFF on next purchase |
-| Others | 10% OFF on next purchase |
+| Other tiers | 10% OFF on next purchase |
 
-Example:
+The assigned offer is displayed using the AMPscript variable `@Offer`.
 
-```ampscript
-%%[
-IF LoyaltyTier == "Gold" THEN
-SET @Offer = "25% OFF on your next purchase"
-ELSEIF LoyaltyTier == "Silver" THEN
-SET @Offer = "15% OFF on your next purchase"
-ELSE
-SET @Offer = "10% OFF on your next purchase"
-ENDIF
-]%%
-```
+## Subscriber Personalization
 
-## Personalization Fields
+| Attribute | Purpose |
+|---|---|
+| FirstName | Welcome greeting |
+| CustomerID | Customer identification |
+| Country | Customer location |
+| Status | Membership status |
+| LoyaltyTier | Promotional offer selection |
 
-The template uses the following subscriber attributes:
+## Technology Stack
+Salesforce Marketing Cloud Engagement, AMPscript, HTML5, inline CSS and Email Studio personalization concepts.
 
-- FirstName
-- CustomerID
-- Country
-- Status
-- LoyaltyTier
+## Project Deliverables
+- [Welcome email source code](Welcome%20Emailers/index.html)
+- [Project documentation and referenced sample screenshot](Welcome%20Emailers/Readme.md)
 
-## Technologies Used
+## Implementation and Validation Status
+The repository contains the HTML template, personalization tokens and conditional offer logic. SFMC runtime execution has not been independently verified.
 
-- Salesforce Marketing Cloud
-- AMPscript
-- HTML5
-- Inline CSS
-- Email Studio
+| Area | Status |
+|---|---|
+| HTML and AMPscript | Present in source |
+| Responsive layout | Not verified; fixed-width tables require review |
+| CTA | Placeholder destination |
+| Profile Center and Unsubscribe | Tokens present; functionality unverified |
+| Sender information | Tokens present; regulatory compliance unverified |
+| Data Extension and test sends | Evidence pending |
+| Journey Builder and Automation Studio | Outside verified scope |
 
-## Sample Output
+## Validation Roadmap
+- [ ] Verify Data Extension fields using synthetic subscriber records.
+- [ ] Capture Content Builder and Gold, Silver and other-tier subscriber previews.
+- [ ] Validate missing attributes and default offer behavior.
+- [ ] Improve and test desktop and mobile rendering.
+- [ ] Configure and verify CTA, preference and unsubscribe links.
+- [ ] Capture successful SFMC test send and inbox rendering.
 
-The email includes:
-
-- Personalized Welcome Message
-- Customer Details
-- Loyalty Tier Information
-- Dynamic Promotional Offer
-- Member Benefits Section
-- Call-to-Action Button
-- Profile Center and Unsubscribe Links
-
-## Learning Objectives
-
-This project demonstrates:
-
-- AMPscript conditional logic
-- SFMC personalization techniques
-- Dynamic content rendering
-- Email template development
-- Marketing automation best practices
+## Project Outcome
+The source demonstrates a reusable, rule-based personalization approach supporting multiple customer segments within a single email template. Production deployment and campaign performance metrics have not been established.
 
 ## Author
+**Dhasharatha Nakirekanti**
 
-Dhasharatha Nakirekanti
-
-Salesforce Marketing Cloud Developer
+Email Development | Salesforce Marketing Cloud | AMPscript | Email Personalization
