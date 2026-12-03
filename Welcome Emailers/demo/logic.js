@@ -1,0 +1,1 @@
+(function(root){function personalize(customer){const name=String(customer.FirstName||"").trim()||"Member";const tier=customer.LoyaltyTier||"";return {name,tier,offer:tier==="Gold"?25:tier==="Silver"?15:10};}if(typeof module!=="undefined")module.exports={personalize};else root.personalize=personalize;})(typeof globalThis!=="undefined"?globalThis:this);
