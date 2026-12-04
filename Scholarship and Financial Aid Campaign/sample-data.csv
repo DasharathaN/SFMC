@@ -1,0 +1,5 @@
+SubscriberKey,FirstName,AudienceRole,Age,MarketingConsent,Region,ContentPreference
+D001,Alex,Student,25,1,West,Budget
+D002,,Student,35,1,South,Aid
+D003,Sam,Student,25,0,West,Budget
+D004,Jo,Student,17,1,West,Budget
