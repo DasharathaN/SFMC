@@ -1,0 +1,4 @@
+# Proposed journey and automation
+Automation Studio: import synthetic records into Education_Audience_Staging, validate types and unique SubscriberKey, run SQL into Education_Eligible, audit exclusions. Use a dedicated test business unit only. Data Extension fields: SubscriberKey Text(50) primary key, FirstName Text(100), AudienceRole Text(20), Age Number, MarketingConsent Number, Region Text(20), ContentPreference Text(30). Add authorized EmailAddress only for approved test sends.
+Journey Builder: eligible DE entry -> fresh consent and adult audience check -> master educational email -> exit. Optional follow-up educational content requires separate approval and frequency controls. No actual activation.
+AMPscript controls content, not loan terms. Gender is deliberately excluded. Verify RaiseError behavior, consent normalization, field types, rendering and sender configuration in SFMC. No real lending offers or customer data.
