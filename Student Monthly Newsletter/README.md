@@ -1,0 +1,5 @@
+# Student Monthly Newsletter
+Independent SFMC portfolio sample, inspired by modular editorial newsletter layouts. No client assets or official bank branding. Adult student audience only, with consent. Dynamic greeting, region, preference and catalog-driven content. Hero artwork is a placeholder; no actual banner image or live CTA. No deployment or runtime tests.
+
+## Setup
+Create Newsletter_Content with CampaignKey Text(100), DisplayOrder Number, Active Text(1), Title Text(150), Description Text(500), composite key CampaignKey + DisplayOrder. Import content.csv. Create staging DE with SubscriberKey, FirstName, AudienceRole, Age, MarketingConsent, Region, ContentPreference. Run automation.sql into dedicated eligible test DE. Add authorized EmailAddress and send relationship before any approved test. Journey: eligible DE entry -> fresh consent check -> newsletter -> exit. Configure frequency cap and send history. Verify AMPscript, Outlook/Gmail/mobile rendering and accessibility before use.
