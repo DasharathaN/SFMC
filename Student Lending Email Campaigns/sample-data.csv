@@ -1,0 +1,6 @@
+SubscriberKey,FirstName,AudienceRole,Age,MarketingConsent,Region,ContentPreference
+D001,Alex,20,1,West,Budget
+D002,Sam,45,1,Northeast,Financial aid
+D003,Taylor,17,1,South,Budget
+D004,Jordan,22,0,Midwest,Financial aid
+D005,,25,1,Unknown,Budget
