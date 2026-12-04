@@ -1,0 +1,7 @@
+AudienceRole,DisplayOrder,Active,Title,Description
+Student,1,1,Education budget,List expected costs and available resources.
+Student,2,1,Financial aid review,Discuss grants and scholarships with your school.
+Student,3,1,Planning checklist,Organize questions before meeting your adviser.
+Parent,1,1,Family budgeting,Discuss education expenses and contributions.
+Parent,2,1,Cosigner responsibilities,Review shared legal obligations.
+Parent,3,1,Repayment education,Understand terms and protections.
