@@ -1,0 +1,19 @@
+%%[
+VAR @name,@role,@region,@topic,@age,@consent
+SET @name = AttributeValue("FirstName")
+SET @role = AttributeValue("AudienceRole")
+SET @region = AttributeValue("Region")
+SET @topic = AttributeValue("ContentPreference")
+SET @age = AttributeValue("Age")
+SET @consent = AttributeValue("MarketingConsent")
+IF Empty(@age) OR @consent != "1" THEN
+ RaiseError("Missing adult audience or consent",true)
+ENDIF
+IF @age < 18 OR (@role != "Student" AND @role != "Parent") THEN
+ RaiseError("Outside demo audience",true)
+ENDIF
+IF Empty(@name) THEN
+ SET @name = "Reader"
+ENDIF
+]%%
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Education planning</title></head><body style="margin:0;background:#eef3f1;font-family:Arial,sans-serif"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:16px"><!--[if mso]><table role="presentation" width="600"><tr><td><![endif]--><table role="presentation" width="100%" style="max-width:600px;background:#fff" cellpadding="0" cellspacing="0"><tr><td style="padding:24px;background:#164d43;color:white"><strong>EDUCATION FINANCE LAB</strong><p>Independent educational sample</p></td></tr><tr><td style="padding:28px;line-height:1.6"><p>Hello %%=v(@name)=%%,</p>%%[ IF @role == "Parent" THEN ]%%<h1>Plan college costs together</h1><p>Discuss family budgets, scholarships and the responsibilities of borrowing.</p>%%[ ELSE ]%%<h1>Understand your education costs</h1><p>Review tuition, housing, grants and scholarships with your school.</p>%%[ ENDIF ]%%<h2>Regional resources</h2>%%[ IF @region == "Northeast" OR @region == "South" OR @region == "Midwest" OR @region == "West" THEN ]%%<p>Ask your school about state education aid in the %%=v(@region)=%% region.</p>%%[ ELSE ]%%<p>Ask your school about local education aid.</p>%%[ ENDIF ]%%<h2>Your selected topic</h2>%%[ IF @topic == "Budget" THEN ]%%<p>List expected education costs and available resources.</p>%%[ ELSE ]%%<p>Review your financial aid award with your school.</p>%%[ ENDIF ]%%<p>Educational information only. No loan offer or approval.</p></td></tr><tr><td style="padding:24px;background:#f4f6f5;font-size:12px">Unofficial sample. Not for sending.<br><a href="%%profile_center_url%%">Preferences</a> | <a href="%%unsub_center_url%%">Unsubscribe</a><br>%%Member_Busname%%<br>%%Member_Addr%% %%Member_City%% %%Member_State%% %%Member_PostalCode%% %%Member_Country%%</td></tr></table><!--[if mso]></td></tr></table><![endif]--></td></tr></table></body></html>
