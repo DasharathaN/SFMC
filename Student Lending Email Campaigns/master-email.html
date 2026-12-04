@@ -1,5 +1,5 @@
 %%[
-VAR @name,@role,@region,@topic,@age,@consent
+VAR @name,@role,@region,@topic,@age,@consent,@headline,@intro,@subject,@preheader,@regionCopy,@topicCopy,@isParent,@i,@row,@rows,@count,@label,@description
 SET @name = AttributeValue("FirstName")
 SET @role = AttributeValue("AudienceRole")
 SET @region = AttributeValue("Region")
@@ -15,5 +15,61 @@ ENDIF
 IF Empty(@name) THEN
  SET @name = "Reader"
 ENDIF
+SET @isParent = 0
+IF @role == "Parent" THEN
+ SET @isParent = 1
+ SET @headline = "A clearer plan for your family's education costs"
+ SET @intro = "Build a shared understanding of college expenses, available aid and financial responsibilities."
+ SET @subject = "Your family college planning guide"
+ELSE
+ SET @headline = "Make sense of your college expenses"
+ SET @intro = "Organize your education budget and prepare questions for your school's financial aid office."
+ SET @subject = "Your college planning guide"
+ENDIF
+SET @preheader = "A practical checklist, regional resources and answers to common questions."
+IF @region == "Northeast" OR @region == "South" OR @region == "Midwest" OR @region == "West" THEN
+ SET @regionCopy = Concat("Ask your school about state education assistance in the ",@region," region.")
+ELSE
+ SET @regionCopy = "Ask your school about local education assistance."
+ENDIF
+IF @topic == "Budget" THEN
+ SET @topicCopy = "List tuition, housing, books, transportation and available resources."
+ELSE
+ SET @topicCopy = "Review your financial aid award and ask about grants, scholarships and deadlines."
+ENDIF
+/* Optional content catalog must exist in the test business unit before preview. */
+SET @rows = LookupOrderedRows("Education_Content_Catalog",3,"DisplayOrder ASC","AudienceRole",@role,"Active","1")
+SET @count = RowCount(@rows)
 ]%%
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Education planning</title></head><body style="margin:0;background:#eef3f1;font-family:Arial,sans-serif"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:16px"><!--[if mso]><table role="presentation" width="600"><tr><td><![endif]--><table role="presentation" width="100%" style="max-width:600px;background:#fff" cellpadding="0" cellspacing="0"><tr><td style="padding:24px;background:#164d43;color:white"><strong>EDUCATION FINANCE LAB</strong><p>Independent educational sample</p></td></tr><tr><td style="padding:28px;line-height:1.6"><p>Hello %%=v(@name)=%%,</p>%%[ IF @role == "Parent" THEN ]%%<h1>Plan college costs together</h1><p>Discuss family budgets, scholarships and the responsibilities of borrowing.</p>%%[ ELSE ]%%<h1>Understand your education costs</h1><p>Review tuition, housing, grants and scholarships with your school.</p>%%[ ENDIF ]%%<h2>Regional resources</h2>%%[ IF @region == "Northeast" OR @region == "South" OR @region == "Midwest" OR @region == "West" THEN ]%%<p>Ask your school about state education aid in the %%=v(@region)=%% region.</p>%%[ ELSE ]%%<p>Ask your school about local education aid.</p>%%[ ENDIF ]%%<h2>Your selected topic</h2>%%[ IF @topic == "Budget" THEN ]%%<p>List expected education costs and available resources.</p>%%[ ELSE ]%%<p>Review your financial aid award with your school.</p>%%[ ENDIF ]%%<p>Educational information only. No loan offer or approval.</p></td></tr><tr><td style="padding:24px;background:#f4f6f5;font-size:12px">Unofficial sample. Not for sending.<br><a href="%%profile_center_url%%">Preferences</a> | <a href="%%unsub_center_url%%">Unsubscribe</a><br>%%Member_Busname%%<br>%%Member_Addr%% %%Member_City%% %%Member_State%% %%Member_PostalCode%% %%Member_Country%%</td></tr></table><!--[if mso]></td></tr></table><![endif]--></td></tr></table></body></html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>%%=v(@subject)=%%</title><style>
+body,table,td{margin:0;padding:0}table{border-collapse:collapse}a{color:#164d43} @media only screen and (max-width:600px){.pad{padding:24px!important}.stack{display:block!important;width:100%!important}.hero{font-size:30px!important;line-height:36px!important}.gutter{display:none!important}}
+</style></head><body style="margin:0;background:#e9efed;font-family:Arial,Helvetica,sans-serif"><div style="display:none;max-height:0;overflow:hidden;mso-hide:all">%%=v(@preheader)=%%</div><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:16px 8px"><!--[if mso]><table role="presentation" width="640"><tr><td><![endif]--><table role="presentation" width="100%" style="max-width:640px;background:#fff" cellpadding="0" cellspacing="0">
+<!-- MODULE: 01 masthead -->
+<tr><td class="pad" bgcolor="#164d43" style="padding:28px 36px;color:#173b35;font-size:16px;line-height:25px;"><strong style="font-size:23px;color:white">EDUCATION FINANCE LAB</strong><p style="color:#d4e9e2;margin:4px 0 0;font-size:12px">INDEPENDENT PORTFOLIO DEMONSTRATION</p></td></tr>
+<!-- MODULE: 02 edition strip -->
+<tr><td class="pad" bgcolor="#dcece5" style="padding:28px 36px;color:#173b35;font-size:16px;line-height:25px;"><strong style="font-size:13px;letter-spacing:1px">%%=v(@role)=%% EDITION &nbsp; | &nbsp; COLLEGE PLANNING GUIDE</strong></td></tr>
+<!-- MODULE: 03 dynamic hero -->
+<tr><td class="pad" bgcolor="#ffffff" style="padding:28px 36px;color:#173b35;font-size:16px;line-height:25px;"><p style="font-size:13px;color:#39796a">YOUR EDUCATION PLANNING SERIES</p><h1 class="hero" style="font-size:38px;line-height:44px;margin:0 0 20px">%%=v(@headline)=%%</h1><p style="margin:0 0 14px">Hello %%=v(@name)=%%,</p><p style="margin:0 0 14px">%%=v(@intro)=%%</p></td></tr>
+<!-- MODULE: 04 editorial callout -->
+<tr><td class="pad" bgcolor="#edf3f1" style="padding:28px 36px;color:#173b35;font-size:16px;line-height:25px;"><h2 style="font-size:23px;line-height:29px;margin:0 0 14px;color:#164d43">Start with the full picture</h2><p style="margin:0 0 14px">College costs include more than tuition. Consider housing, meals, transportation, books and personal expenses. Review available grants and scholarships before evaluating any funding gap.</p></td></tr>
+<!-- MODULE: 05 audience-specific two-column grid -->
+<tr><td class="pad" bgcolor="#ffffff" style="padding:28px 36px;color:#173b35;font-size:16px;line-height:25px;"><h2 style="font-size:23px;line-height:29px;margin:0 0 14px;color:#164d43">Your planning priorities</h2><table role="presentation" width="100%"><tr><td class="stack" width="48%" valign="top" style="background:#edf3f1;padding:16px">%%[ IF @isParent == 1 THEN ]%%<strong>Family budget</strong><p style="margin:0 0 14px">Discuss contributions and shared expectations.</p>%%[ ELSE ]%%<strong>School expenses</strong><p style="margin:0 0 14px">List tuition and living expenses.</p>%%[ ENDIF ]%%</td><td class="gutter" width="4%">&nbsp;</td><td class="stack" width="48%" valign="top" style="background:#edf3f1;padding:16px">%%[ IF @isParent == 1 THEN ]%%<strong>Responsibilities</strong><p style="margin:0 0 14px">Understand obligations before signing documents.</p>%%[ ELSE ]%%<strong>Available aid</strong><p style="margin:0 0 14px">Review grants and scholarships with your school.</p>%%[ ENDIF ]%%</td></tr></table></td></tr>
+<!-- MODULE: 06 three-step checklist -->
+<tr><td class="pad" bgcolor="#ffffff" style="padding:28px 36px;color:#173b35;font-size:16px;line-height:25px;"><h2 style="font-size:23px;line-height:29px;margin:0 0 14px;color:#164d43">Three steps for your next conversation</h2><table role="presentation" width="100%"><tr><td width="44" valign="top" style="padding:8px"><strong style="color:#164d43;font-size:24px">01</strong></td><td style="padding:8px 0">Gather the school's published cost information.</td></tr></table><table role="presentation" width="100%"><tr><td width="44" valign="top" style="padding:8px"><strong style="color:#164d43;font-size:24px">02</strong></td><td style="padding:8px 0">Review your financial aid award and any unanswered questions.</td></tr></table><table role="presentation" width="100%"><tr><td width="44" valign="top" style="padding:8px"><strong style="color:#164d43;font-size:24px">03</strong></td><td style="padding:8px 0">Discuss the remaining budget with your family or financial aid office.</td></tr></table></td></tr>
+<!-- MODULE: 07 catalog-driven repeating cards -->
+<tr><td class="pad" bgcolor="#edf3f1" style="padding:28px 36px;color:#173b35;font-size:16px;line-height:25px;"><h2 style="font-size:23px;line-height:29px;margin:0 0 14px;color:#164d43">Resources selected for your audience</h2>%%[ IF @count > 0 THEN FOR @i = 1 TO @count DO SET @row = Row(@rows,@i) SET @label = Field(@row,"Title") SET @description = Field(@row,"Description") ]%%<table role="presentation" width="100%"><tr><td style="padding:14px;border-bottom:1px solid #cbded5"><strong>%%=v(@label)=%%</strong><p style="margin:6px 0">%%=v(@description)=%%</p></td></tr></table>%%[ NEXT @i ELSE ]%%<p style="margin:0 0 14px">Ask your school's financial aid office for an education planning checklist.</p>%%[ ENDIF ]%%</td></tr>
+<!-- MODULE: 08 regional personalization -->
+<tr><td class="pad" bgcolor="#ffffff" style="padding:28px 36px;color:#173b35;font-size:16px;line-height:25px;"><h2 style="font-size:23px;line-height:29px;margin:0 0 14px;color:#164d43">Resources closer to home</h2><p style="margin:0 0 14px">%%=v(@regionCopy)=%%</p><p style="margin:0 0 14px">Check deadlines and eligibility directly with the relevant school or public education agency.</p></td></tr>
+<!-- MODULE: 09 preference-based feature -->
+<tr><td class="pad" bgcolor="#edf3f1" style="padding:28px 36px;color:#173b35;font-size:16px;line-height:25px;"><h2 style="font-size:23px;line-height:29px;margin:0 0 14px;color:#164d43">Your selected planning topic</h2><p style="margin:0 0 14px">%%=v(@topicCopy)=%%</p></td></tr>
+<!-- MODULE: 10 educational comparison -->
+<tr><td class="pad" bgcolor="#ffffff" style="padding:28px 36px;color:#173b35;font-size:16px;line-height:25px;"><h2 style="font-size:23px;line-height:29px;margin:0 0 14px;color:#164d43">Understand the terminology</h2><table role="presentation" width="100%" style="border:1px solid #d1ded8"><tr><td style="padding:12px;border-bottom:1px solid #d1ded8"><strong>Grants and scholarships</strong><br>Often do not require repayment, subject to program conditions.</td></tr><tr><td style="padding:12px;border-bottom:1px solid #d1ded8"><strong>Federal student loans</strong><br>Review federal terms and protections through official resources.</td></tr><tr><td style="padding:12px;border-bottom:1px solid #d1ded8"><strong>Private student loans</strong><br>Terms vary; review costs, obligations and risks with a qualified adviser.</td></tr></table></td></tr>
+<!-- MODULE: 11 FAQ -->
+<tr><td class="pad" bgcolor="#ffffff" style="padding:28px 36px;color:#173b35;font-size:16px;line-height:25px;"><h2 style="font-size:23px;line-height:29px;margin:0 0 14px;color:#164d43">Frequently asked questions</h2><strong>Where can I confirm college costs?</strong><p style="margin:0 0 14px">Use the school's official cost information and financial aid office.</p><strong>What does a cosigner do?</strong><p style="margin:0 0 14px">A cosigner may share legal responsibility for repayment.</p><strong>What should I review before signing?</strong><p style="margin:0 0 14px">Understand the total cost, repayment obligations and applicable protections.</p></td></tr>
+<!-- MODULE: 12 security notice -->
+<tr><td class="pad" bgcolor="#edf3f1" style="padding:28px 36px;color:#173b35;font-size:16px;line-height:25px;"><h2 style="font-size:23px;line-height:29px;margin:0 0 14px;color:#164d43">Protect your information</h2><p style="margin:0 0 14px">Never reply to an email with passwords, account details or sensitive financial documents. Use authorized secure channels.</p></td></tr>
+<!-- MODULE: 13 next steps -->
+<tr><td class="pad" bgcolor="#ffffff" style="padding:28px 36px;color:#173b35;font-size:16px;line-height:25px;"><h2 style="font-size:23px;line-height:29px;margin:0 0 14px;color:#164d43">Prepare your questions</h2><p style="margin:0 0 14px">Save your checklist and discuss it with your school or a trusted adviser. This sample provides educational information only, not an offer or application.</p></td></tr>
+<!-- MODULE: 14 legal and preference footer -->
+<tr><td class="pad" bgcolor="#e1ebe6" style="padding:28px 36px;color:#173b35;font-size:16px;line-height:25px;"><p style="font-size:12px;line-height:19px">Independent educational portfolio sample. Not affiliated with or approved by any bank. Not for sending. No rates, loan offers, eligibility decisions or approvals.<br><a href="%%profile_center_url%%">Manage preferences</a> &nbsp;|&nbsp; <a href="%%unsub_center_url%%">Unsubscribe</a><br>%%Member_Busname%%<br>%%Member_Addr%% %%Member_City%%, %%Member_State%% %%Member_PostalCode%%, %%Member_Country%%</p></td></tr>
+</table><!--[if mso]></td></tr></table><![endif]--></td></tr></table></body></html>
