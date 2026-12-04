@@ -1,0 +1,2 @@
+# Data Extensions
+Education_Subscribers and target audience: SubscriberKey Text(50) primary key, FirstName Text(100), AudienceRole Text(20), Age Number, MarketingConsent Number, Region Text(30), ContentPreference Text(30). Newsletter_Content: CampaignKey Text(50), Active Number, DisplayOrder Number, Title Text(200), Description Text(1000); composite key CampaignKey + DisplayOrder. Import CSV headers as supplied. Configure subscriber relationship to SubscriberKey and add a test EmailAddress field before any send configuration.
